@@ -274,7 +274,88 @@ Debug: Yes
 **4. Test with obvious samples:**
 Download content with clear sample files to test detection.
 
-## 🔄 Upgrades & Maintenance
+## 🐳 Docker & Unraid
+
+### Does RemoveSamples work with Docker containers?
+
+**Yes! RemoveSamples works perfectly with Docker NZBGet containers.**
+
+**Popular working containers:**
+- ✅ **linuxserver/nzbget** (most popular, Python included)
+- ✅ **nzbget/nzbget** (official, may need Python installation)
+- ✅ **Unraid NZBGet** (Community Applications version)
+
+**Key requirements:**
+- Python 3.8+ in container (usually included)
+- Proper volume mounting for scripts directory
+- Correct file permissions (varies by container)
+
+### How do I install RemoveSamples on Unraid?
+
+**Recommended method for Unraid:**
+
+**1. Access NZBGet appdata directory:**
+```bash
+cd /mnt/user/appdata/nzbget/scripts/
+mkdir -p RemoveSamples
+```
+
+**2. Download extension files:**
+```bash
+wget -O RemoveSamples/main.py https://github.com/Anunnaki-Astronaut/RemoveSamples-NZBGet/raw/main/main.py
+wget -O RemoveSamples/manifest.json https://github.com/Anunnaki-Astronaut/RemoveSamples-NZBGet/raw/main/manifest.json
+```
+
+**3. Set Unraid permissions:**
+```bash
+chown -R nobody:users RemoveSamples/
+chmod 755 RemoveSamples/main.py
+```
+
+**4. Restart NZBGet container** via Unraid Docker tab
+
+### What are the correct paths for Unraid?
+
+**Typical Unraid NZBGet paths:**
+```
+Host Appdata: /mnt/user/appdata/nzbget/
+Host Scripts: /mnt/user/appdata/nzbget/scripts/
+Host Downloads: /mnt/user/downloads/nzbget/
+
+Container Config: /config/
+Container Scripts: /opt/nzbget/scripts/  
+Container Downloads: /downloads/
+```
+
+**RemoveSamples installation location:**
+```
+Host: /mnt/user/appdata/nzbget/scripts/RemoveSamples/
+Container: /opt/nzbget/scripts/RemoveSamples/
+```
+
+### Why do I get permission errors in Docker?
+
+**Common permission issues and fixes:**
+
+**Unraid (nobody:users):**
+```bash
+chown -R nobody:users /mnt/user/appdata/nzbget/scripts/RemoveSamples/
+```
+
+**Standard Docker (1000:1000):**
+```bash
+chown -R 1000:1000 /path/to/scripts/RemoveSamples/
+```
+
+**LinuxServer containers (abc user):**
+```bash
+chown -R abc:abc /path/to/scripts/RemoveSamples/
+```
+
+**Always set executable permissions:**
+```bash
+chmod 755 RemoveSamples/main.py
+```
 
 ### How do I update RemoveSamples?
 
