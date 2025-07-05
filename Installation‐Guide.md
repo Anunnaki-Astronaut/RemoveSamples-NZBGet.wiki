@@ -39,7 +39,7 @@ The easiest way to install RemoveSamples is through NZBGet's built-in Extension 
 If the Extension Manager doesn't have RemoveSamples yet, install manually.
 
 ### Step 1: Download Release
-1. **Visit the [[Releases page](https://github.com/Anunnaki-Astronaut/RemoveSamples-NZBGet/releases)](https://github.com/Anunnaki-Astronaut/RemoveSamples-NZBGet/releases)**
+1. **Visit the [Releases page](https://github.com/Anunnaki-Astronaut/RemoveSamples-NZBGet/releases)**
 2. **Download the latest release** (.zip file)
 3. **Extract the archive** to a temporary location
 
@@ -215,8 +215,8 @@ Once installation is complete:
 
 If you encounter issues not covered here:
 
-- **🐛 Installation Issues**: [[GitHub Issues](https://github.com/Anunnaki-Astronaut/RemoveSamples-NZBGet/issues)](https://github.com/Anunnaki-Astronaut/RemoveSamples-NZBGet/issues)
-- **💬 General Questions**: [[GitHub Discussions](https://github.com/Anunnaki-Astronaut/RemoveSamples-NZBGet/discussions)](https://github.com/Anunnaki-Astronaut/RemoveSamples-NZBGet/discussions)
+- **🐛 Installation Issues**: [GitHub Issues](https://github.com/Anunnaki-Astronaut/RemoveSamples-NZBGet/issues)
+- **💬 General Questions**: [GitHub Discussions](https://github.com/Anunnaki-Astronaut/RemoveSamples-NZBGet/discussions)
 - **📖 More Docs**: [Configuration Reference](Configuration-Reference)
 
 ---
