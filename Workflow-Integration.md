@@ -168,18 +168,28 @@ Audio Size Threshold: 1 MB (more aggressive)
 ```yaml
 services:
   nzbget:
-    image: nzbget/nzbget
+    image: linuxserver/nzbget:latest
+    container_name: nzbget
     volumes:
-      - ./scripts:/opt/nzbget/scripts
+      - ./config:/config
+      - ./scripts:/opt/nzbget/scripts  # RemoveSamples location
       - ./downloads:/downloads
     environment:
-      - NZBGET_USER=nzbget
-      - NZBGET_PASS=password
+      - PUID=1000
+      - PGID=1000
+      - TZ=America/New_York
 
   sonarr:
-    image: sonarr/sonarr
+    image: linuxserver/sonarr:latest
     volumes:
-      - ./downloads:/downloads
+      - ./downloads:/downloads  # Shared download path
+    depends_on:
+      - nzbget
+
+  radarr:
+    image: linuxserver/radarr:latest  
+    volumes:
+      - ./downloads:/downloads  # Shared download path
     depends_on:
       - nzbget
 ```
@@ -188,6 +198,35 @@ services:
 - **Container paths**: Must match between NZBGet and media managers
 - **RemoveSamples impact**: Cleans files before media manager access
 - **Volume sharing**: Ensure consistent mount points
+
+### Scenario 2b: Unraid Docker Environment
+**Typical Unraid NZBGet Setup**:
+```
+NZBGet Container:
+├── Config: /mnt/user/appdata/nzbget/
+├── Scripts: /mnt/user/appdata/nzbget/scripts/
+├── Downloads: /mnt/user/downloads/nzbget/
+└── User: nobody:users (99:100)
+
+Media Manager Containers:
+├── Sonarr: /mnt/user/downloads/nzbget/completed/tv/
+├── Radarr: /mnt/user/downloads/nzbget/completed/movies/
+└── User: nobody:users (99:100)
+```
+
+**Unraid Integration Benefits**:
+- ✅ **Shared user/group** (nobody:users) across containers
+- ✅ **Consistent paths** via /mnt/user/ mounts
+- ✅ **Persistent configuration** in appdata
+- ✅ **Easy container management** via Unraid UI
+
+**Unraid Category Setup Example**:
+```
+Category: movies
+Dest Directory: /downloads/completed/movies
+Extension Scripts: RemoveSamples
+# Maps to: /mnt/user/downloads/nzbget/completed/movies on host
+```
 
 ### Scenario 3: Complex Script Chains
 **Advanced script order for power users**:
