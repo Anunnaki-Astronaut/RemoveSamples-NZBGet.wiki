@@ -103,10 +103,177 @@ sudo chown nzbget:nzbget /path/to/nzbget/scripts/RemoveSamples/main.py
 #### For Docker Environments
 ```bash
 # Check container user ID
-docker exec nzbget id nzbget
+docker exec nzbget id
 
 # Fix permissions on host
 sudo chown -R 1000:1000 /path/to/scripts/RemoveSamples/
+
+# For Unraid specifically
+sudo chown -R nobody:users /mnt/user/appdata/nzbget/scripts/RemoveSamples/
+```
+
+## 🐳 Docker & Unraid Specific Issues
+
+### Container Permission Issues
+
+**Symptoms:**
+```
+[ERROR] Permission denied: /opt/nzbget/scripts/RemoveSamples/main.py
+[ERROR] Cannot access scripts directory
+```
+
+**Solutions:**
+
+#### Unraid Permission Fix
+```bash
+# Fix ownership for Unraid
+chown -R nobody:users /mnt/user/appdata/nzbget/scripts/RemoveSamples/
+
+# Set correct permissions
+chmod 755 /mnt/user/appdata/nzbget/scripts/RemoveSamples/main.py
+chmod 644 /mnt/user/appdata/nzbget/scripts/RemoveSamples/manifest.json
+```
+
+#### Docker Permission Fix
+```bash
+# Check container user
+docker exec nzbget id
+
+# For LSIO containers (abc user)
+chown -R abc:abc /path/to/scripts/RemoveSamples/
+
+# For standard containers
+chown -R 1000:1000 /path/to/scripts/RemoveSamples/
+```
+
+#### Volume Mount Issues
+```bash
+# Verify volume mounts
+docker inspect nzbget | grep -A 10 Mounts
+
+# Ensure scripts directory is mounted
+# Host: /path/to/scripts
+# Container: /opt/nzbget/scripts
+```
+
+### Path Mapping Problems
+
+**Symptoms:**
+- Extension not appearing in NZBGet
+- Files not accessible by container
+- Permission errors during execution
+
+**Solutions:**
+
+#### Verify Unraid Paths
+```bash
+# Check NZBGet container settings
+# Scripts path should be: /mnt/user/appdata/nzbget/scripts/
+# Downloads path should be: /mnt/user/downloads/ or similar
+
+# Verify files exist on host
+ls -la /mnt/user/appdata/nzbget/scripts/RemoveSamples/
+```
+
+#### Check Docker Compose Volumes
+```yaml
+# Ensure scripts volume is mounted
+volumes:
+  - /host/scripts:/opt/nzbget/scripts  # Must match NZBGet container paths
+  - /host/downloads:/downloads
+```
+
+### Container Environment Issues
+
+**Symptoms:**
+```
+[ERROR] Python not found in container
+[ERROR] Module import errors
+```
+
+**Solutions:**
+
+#### Verify Python in Container
+```bash
+# Check Python availability
+docker exec nzbget python3 --version
+
+# If missing, use different base image or install Python
+```
+
+#### Common Docker Images Python Status
+```bash
+# LinuxServer NZBGet - Python included ✅
+linuxserver/nzbget:latest
+
+# Official NZBGet - May need Python installation ❓
+nzbget/nzbget:latest
+```
+
+#### Install Python in Container (if needed)
+```bash
+# For Ubuntu/Debian based containers
+docker exec nzbget apt update && apt install -y python3
+
+# For Alpine based containers  
+docker exec nzbget apk add python3
+```
+
+### Unraid Specific Issues
+
+**Symptoms:**
+- Extension works but configuration doesn't save
+- Frequent "extension not found" errors
+- Container restarts lose extension
+
+**Solutions:**
+
+#### Ensure Persistent Storage
+```bash
+# Verify appdata is persistent
+# Extensions should be in: /mnt/user/appdata/nzbget/scripts/
+# NOT in: /tmp/ or other temporary locations
+```
+
+#### Unraid Container Template Issues
+```bash
+# Check container template variables
+# Scripts path mapping must be persistent
+# User/Group must match (nobody:users)
+```
+
+#### Common Unraid NZBGet Settings
+```
+Container Variable: PUID=99
+Container Variable: PGID=100
+Volume Mapping: /mnt/user/appdata/nzbget/scripts/ → /opt/nzbget/scripts/
+Volume Mapping: /mnt/user/downloads/ → /downloads/
+```
+
+### Docker Network Issues
+
+**Symptoms:**
+- RemoveSamples works but can't download extension updates
+- Network timeouts during installation
+
+**Solutions:**
+
+#### Check Container Network
+```bash
+# Verify container can access internet
+docker exec nzbget ping -c 3 google.com
+
+# Check DNS resolution
+docker exec nzbget nslookup github.com
+```
+
+#### Manual Download Method
+```bash
+# If container can't download directly, download on host
+cd /mnt/user/appdata/nzbget/scripts/RemoveSamples/
+wget https://github.com/Anunnaki-Astronaut/RemoveSamples-NZBGet/raw/main/main.py
+wget https://github.com/Anunnaki-Astronaut/RemoveSamples-NZBGet/raw/main/manifest.json
+chown nobody:users *
 ```
 
 ### Python Not Found
