@@ -101,6 +101,163 @@ chmod 644 /path/to/nzbget/scripts/RemoveSamples/manifest.json
 ### Step 3: Restart NZBGet
 Restart NZBGet to load the extension.
 
+## 🐳 Docker & Unraid Installation
+
+### Docker Installation (General)
+
+**For standard Docker NZBGet containers:**
+
+#### Step 1: Access Container Scripts Directory
+```bash
+# Find your NZBGet container
+docker ps | grep nzbget
+
+# Access the container
+docker exec -it nzbget bash
+
+# Navigate to scripts directory
+cd /opt/nzbget/scripts/
+```
+
+#### Step 2: Install RemoveSamples
+```bash
+# Create extension directory
+mkdir -p RemoveSamples
+
+# Download files (use wget or copy from host)
+wget -O RemoveSamples/main.py https://github.com/Anunnaki-Astronaut/RemoveSamples-NZBGet/raw/main/main.py
+wget -O RemoveSamples/manifest.json https://github.com/Anunnaki-Astronaut/RemoveSamples-NZBGet/raw/main/manifest.json
+
+# Set permissions
+chmod 755 RemoveSamples/main.py
+chmod 644 RemoveSamples/manifest.json
+```
+
+#### Step 3: Restart Container
+```bash
+# Exit container and restart
+exit
+docker restart nzbget
+```
+
+### Unraid Installation (Recommended Method)
+
+**Using Unraid's NZBGet Docker container from Community Applications:**
+
+#### Step 1: Access NZBGet AppData
+```bash
+# Navigate to NZBGet appdata directory
+cd /mnt/user/appdata/nzbget/scripts/
+
+# Create RemoveSamples directory
+mkdir -p RemoveSamples
+```
+
+#### Step 2: Download Extension Files
+```bash
+# Download main script
+wget -O RemoveSamples/main.py https://github.com/Anunnaki-Astronaut/RemoveSamples-NZBGet/raw/main/main.py
+
+# Download manifest
+wget -O RemoveSamples/manifest.json https://github.com/Anunnaki-Astronaut/RemoveSamples-NZBGet/raw/main/manifest.json
+```
+
+#### Step 3: Set Correct Permissions
+```bash
+# Set Unraid-appropriate permissions
+chown -R nobody:users RemoveSamples/
+chmod 755 RemoveSamples/main.py
+chmod 644 RemoveSamples/manifest.json
+```
+
+#### Step 4: Restart NZBGet Container
+1. **Go to Unraid Docker tab**
+2. **Click NZBGet container → Stop**
+3. **Wait for container to stop**
+4. **Click Start**
+
+### Docker Compose Integration
+
+**For docker-compose setups:**
+
+```yaml
+version: '3.8'
+services:
+  nzbget:
+    image: linuxserver/nzbget:latest
+    container_name: nzbget
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=America/New_York
+    volumes:
+      - /path/to/nzbget/config:/config
+      - /path/to/downloads:/downloads
+      - /path/to/scripts:/opt/nzbget/scripts  # Mount scripts directory
+    ports:
+      - 6789:6789
+    restart: unless-stopped
+```
+
+**Then install RemoveSamples in the mounted scripts directory:**
+```bash
+# On host system
+cd /path/to/scripts/
+mkdir -p RemoveSamples
+# Download files as shown above
+```
+
+### Popular Docker Images
+
+#### LinuxServer NZBGet
+```bash
+# Container paths
+Scripts: /config/scripts/
+Downloads: /downloads/
+Config: /config/
+```
+
+#### Official NZBGet
+```bash
+# Container paths  
+Scripts: /opt/nzbget/scripts/
+Downloads: /downloads/
+Config: /opt/nzbget/
+```
+
+#### LSIO (LinuxServer.io)
+```bash
+# Default user/group
+PUID: 1000
+PGID: 1000
+User: abc
+```
+
+### Unraid Specific Considerations
+
+#### Path Mappings
+```
+Container Path: /opt/nzbget/scripts/
+Host Path: /mnt/user/appdata/nzbget/scripts/
+
+Container Path: /downloads
+Host Path: /mnt/user/downloads/
+```
+
+#### User/Group Settings
+```
+User: nobody
+Group: users
+PUID: 99
+PGID: 100
+```
+
+#### Unraid NZBGet Template Variables
+Common Unraid NZBGet container variables:
+- **WebUI**: `http://[IP]:[PORT:6789]`
+- **Scripts Path**: `/mnt/user/appdata/nzbget/scripts/`
+- **Downloads Path**: `/mnt/user/downloads/nzbget/`
+
 ## ✅ Verify Installation
 
 After installation, verify RemoveSamples is working:
