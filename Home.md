@@ -107,8 +107,8 @@ RemoveSamples is built with enterprise-grade practices:
 
 ## 📞 Support
 
-- **🐛 Bug Reports:** [[GitHub Issues](https://github.com/Anunnaki-Astronaut/RemoveSamples-NZBGet/issues)](https://github.com/Anunnaki-Astronaut/RemoveSamples-NZBGet/issues)
-- **💬 Discussions:** [[GitHub Discussions](https://github.com/Anunnaki-Astronaut/RemoveSamples-NZBGet/discussions)](https://github.com/Anunnaki-Astronaut/RemoveSamples-NZBGet/discussions)
+- **🐛 Bug Reports:** [GitHub Issues](https://github.com/Anunnaki-Astronaut/RemoveSamples-NZBGet/issues)
+- **💬 Discussions:** [GitHub Discussions](https://github.com/Anunnaki-Astronaut/RemoveSamples-NZBGet/discussions)
 - **🔒 Security Issues:** anunnaki.astronaut@machinamindmeld.com
 - **📖 Documentation:** You're here!
 
