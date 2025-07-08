@@ -375,3 +375,7 @@ If you encounter issues not covered here:
 - **🐛 Installation Issues**: [GitHub Issues](https://github.com/Anunnaki-Astronaut/RemoveSamples-NZBGet/issues)
 - **💬 General Questions**: [GitHub Discussions](https://github.com/Anunnaki-Astronaut/RemoveSamples-NZBGet/discussions)
 - **📖 More Docs**: [Configuration Reference](03_Configuration_Reference)
+
+---
+
+**Installation successful?** → **[Complete Testing Guide](04_Testing_Guide)**
