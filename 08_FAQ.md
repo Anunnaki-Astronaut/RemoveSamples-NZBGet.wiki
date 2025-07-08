@@ -410,7 +410,7 @@ Extension will no longer appear in Extension Manager
 - ✅ **Active development** vs abandoned (6+ years)
 - ✅ **Comprehensive testing** vs no tests
 
-**See detailed comparison:** [vs DeleteSamples.py](Comparison-DeleteSamples)
+**See detailed comparison:** [vs DeleteSamples.py](09_Comparison_DeleteSamples)
 
 ### Should I replace my existing sample removal script?
 
