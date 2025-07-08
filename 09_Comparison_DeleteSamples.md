@@ -225,7 +225,7 @@ Reason: Separate audio/video thresholds + audio file detection
 
 ### Migration Is Simple
 1. **Disable DeleteSamples.py** in your NZBGet categories
-2. **Install RemoveSamples** using the [Installation Guide](Installation-Guide)
+2. **Install RemoveSamples** using the [Installation Guide](02_Installation_Guide)
 3. **Configure settings** via the GUI
 4. **Enable RemoveSamples** in your categories
 5. **Test with a sample download**
@@ -265,8 +265,4 @@ RemoveSamples-NZBGet is the clear successor to DeleteSamples.py, offering:
 - **🛡️ Enterprise-grade quality** with testing and security
 - **📞 Active support** and ongoing development
 
-**Ready to upgrade?** → **[Installation Guide](Installation-Guide)**
-
----
-
-*Still using DeleteSamples.py? See our [Migration Guide](Migration-Guide) for a smooth transition.*
+**Ready to upgrade?** → **[Installation Guide](02_Installation_Guide)**
