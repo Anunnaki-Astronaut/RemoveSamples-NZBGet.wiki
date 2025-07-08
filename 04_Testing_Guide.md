@@ -1075,8 +1075,8 @@ export NZBPO_REMOVEFILES="No"
 
 ### If Tests Fail
 1. **Review the debug logs** for specific error messages
-2. **Check the [Troubleshooting Guide](Troubleshooting-Guide)** for common issues
-3. **Verify your configuration** against the [Configuration Reference](Configuration-Reference)
+2. **Check the [Troubleshooting Guide](07_Troubleshooting_Guide)** for common issues
+3. **Verify your configuration** against the [Configuration Reference](03_Configuration_Reference)
 4. **Report issues** via [GitHub Issues](https://github.com/Anunnaki-Astronaut/RemoveSamples-NZBGet/issues) with:
    - Your test results
    - Debug logs
@@ -1084,12 +1084,12 @@ export NZBPO_REMOVEFILES="No"
    - Configuration settings
 
 ### Additional Resources
-- **[FAQ](FAQ)** - Common questions and answers
-- **[Installation Guide](Installation-Guide)** - Setup instructions
-- **[Configuration Reference](Configuration-Reference)** - Complete settings guide
-- **[Detection Logic](Detection-Logic)** - How sample detection works
+- **[FAQ](08_FAQ)** - Common questions and answers
+- **[Installation Guide](02_Installation_Guide)** - Setup instructions
+- **[Configuration Reference](03_Configuration_Reference)** - Complete settings guide
+- **[Detection Logic](06_Detection_Logic)** - How sample detection works
 
 ---
 
 **Ready to test?** Choose your platform above and follow the step-by-step instructions!  
-**Having issues?** → **[Troubleshooting Guide](Troubleshooting-Guide)** | **[FAQ](FAQ)**
+**Having issues?** → **[Troubleshooting Guide](07_Troubleshooting_Guide)** | **[FAQ](08_FAQ)**
