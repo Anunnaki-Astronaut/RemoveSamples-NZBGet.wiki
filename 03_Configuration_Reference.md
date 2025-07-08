@@ -335,5 +335,5 @@ Remove Files: No        # Missing file cleanup
 
 ---
 
-**Need help with configuration?** → **[FAQ](FAQ)** | **[Troubleshooting Guide](Troubleshooting-Guide)**  
-**Ready to integrate?** → **[Workflow Integration](Workflow-Integration)**
+**Need help with configuration?** → **[FAQ](08_FAQ)** | **[Troubleshooting Guide](07_Troubleshooting_Guide)**  
+**Ready to integrate?** → **[Workflow Integration](05_Workflow_Integration)**
