@@ -10,35 +10,27 @@ RemoveSamples is a next-generation NZBGet extension that automatically detects a
 
 - **[Installation Guide](Installation-Guide)** - Get up and running in minutes
 - **[Configuration Reference](Configuration-Reference)** - Understand all settings
+- **[Testing Guide](Testing-Guide)** - Verify functionality on your system
 - **[Workflow Integration](Workflow-Integration)** - Optimize your post-processing pipeline
 
-## 📖 Documentation
+## 📖 Complete Documentation
 
-### Getting Started
-- **[Installation Guide](Installation-Guide)** - Step-by-step installation instructions
-- **[Basic Configuration](Basic-Configuration)** - Essential settings to get started
-- **[First Run](First-Run)** - What to expect on your first use
+### 🚀 Getting Started
+1. **[Installation Guide](Installation-Guide)** - Step-by-step installation for all platforms (Docker, Unraid, Linux, Windows, macOS)
+2. **[Configuration Reference](Configuration-Reference)** - Complete settings documentation with examples and best practices
+3. **[Testing Guide](Testing-Guide)** - Comprehensive testing procedures to verify functionality across different platforms
+4. **[Workflow Integration](Workflow-Integration)** - Integration with Sonarr/Radarr/Lidarr and optimal script ordering
 
-### Advanced Topics
-- **[Configuration Reference](Configuration-Reference)** - Complete settings documentation
-- **[Detection Logic](Detection-Logic)** - How sample detection works
-- **[Workflow Integration](Workflow-Integration)** - Integration with Sonarr/Radarr/etc.
-- **[Performance Tuning](Performance-Tuning)** - Optimize for your setup
+### 🔍 Understanding RemoveSamples
+5. **[Detection Logic](Detection-Logic)** - Technical details of how sample detection algorithms work
+6. **[Comparison with DeleteSamples](Comparison-DeleteSamples)** - Why RemoveSamples is superior to the legacy DeleteSamples.py script
 
-### Comparison & Migration
-- **[vs DeleteSamples.py](Comparison-DeleteSamples)** - Why upgrade from the old script
-- **[Migration Guide](Migration-Guide)** - Switching from other solutions
+### 🛠️ Troubleshooting & Support
+7. **[Troubleshooting Guide](Troubleshooting-Guide)** - Solutions to common issues across all platforms and environments
+8. **[FAQ](FAQ)** - Frequently asked questions with detailed answers
 
-### Troubleshooting & Support
-- **[Common Issues](Common-Issues)** - Solutions to frequent problems
-- **[FAQ](FAQ)** - Frequently asked questions
-- **[Debugging](Debugging)** - Advanced troubleshooting techniques
-- **[Getting Help](Getting-Help)** - How to get support
-
-### Development
-- **[Contributing](Contributing)** - Help improve RemoveSamples
-- **[Development Setup](Development-Setup)** - Set up development environment
-- **[Architecture](Architecture)** - Technical implementation details
+### 🤝 Community & Development
+9. **[Contributing](Contributing)** - Development guidelines, testing procedures, and how to contribute to the project
 
 ## ✨ Key Features
 
@@ -97,6 +89,27 @@ Extension Settings → RemoveSamples
 - `soundtrack.mp3` (no sample pattern)
 - `behind-the-scenes.mp4` (above threshold)
 
+## 🧪 Testing Your Installation
+
+RemoveSamples includes comprehensive testing procedures for all platforms:
+
+### Platform-Specific Testing
+- **[Linux Testing](Testing-Guide#-linux-testing)** - Ubuntu, Debian, CentOS, RHEL
+- **[Docker Testing](Testing-Guide#-docker-testing)** - LinuxServer, Official containers
+- **[Unraid Testing](Testing-Guide#-unraid-testing)** - Complete Unraid procedures
+- **[Windows Testing](Testing-Guide#-windows-testing)** - Native and PowerShell
+- **[macOS Testing](Testing-Guide#-macos-testing)** - Homebrew and manual installations
+
+### Quick Test Command
+```bash
+# Create test files and verify RemoveSamples works
+cd /tmp && mkdir test && cd test
+echo "content" > movie.sample.mkv && echo "content" > movie.1080p.mkv
+# Run RemoveSamples test - see Testing Guide for complete procedure
+```
+
+**[Complete Testing Guide →](Testing-Guide)**
+
 ## 🛡️ Security & Quality
 
 RemoveSamples is built with enterprise-grade practices:
@@ -105,6 +118,15 @@ RemoveSamples is built with enterprise-grade practices:
 - **Comprehensive test coverage** with automated CI/CD
 - **Professional code review** workflow
 
+## 🏆 Official Recognition
+
+**🎉 RemoveSamples has been officially adopted by the NZBGet team!**
+
+The extension is now available through the official NZBGet Extension Manager, making installation as simple as:
+1. **Settings → Extension Manager**
+2. **Find "RemoveSamples"**
+3. **Click Install**
+
 ## 📞 Support
 
 - **🐛 Bug Reports:** [GitHub Issues](https://github.com/Anunnaki-Astronaut/RemoveSamples-NZBGet/issues)
@@ -112,10 +134,26 @@ RemoveSamples is built with enterprise-grade practices:
 - **🔒 Security Issues:** anunnaki.astronaut@machinamindmeld.com
 - **📖 Documentation:** You're here!
 
-## 🏆 Recognition
+## 📋 Documentation Navigation
 
-*Submitted to NZBGet team for inclusion in the official extension repository.*
+**New to RemoveSamples?** Start here:
+1. **[Installation Guide](Installation-Guide)** → Set up the extension
+2. **[Configuration Reference](Configuration-Reference)** → Configure settings
+3. **[Testing Guide](Testing-Guide)** → Verify it works
+4. **[Workflow Integration](Workflow-Integration)** → Integrate with your setup
+
+**Having issues?**
+- **[Troubleshooting Guide](Troubleshooting-Guide)** → Solve common problems
+- **[FAQ](FAQ)** → Quick answers to frequent questions
+
+**Want to contribute?**
+- **[Contributing](Contributing)** → Development guidelines and how to help
+
+**Technical details:**
+- **[Detection Logic](Detection-Logic)** → How the algorithms work
+- **[Comparison with DeleteSamples](Comparison-DeleteSamples)** → Technical comparison with legacy solutions
 
 ---
 
-**Ready to get started?** → **[Installation Guide](Installation-Guide)**
+**Ready to get started?** → **[Installation Guide](Installation-Guide)**  
+**Questions?** → **[FAQ](FAQ)** | **[GitHub Discussions](https://github.com/Anunnaki-Astronaut/RemoveSamples-NZBGet/discussions)**
