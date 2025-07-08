@@ -8,7 +8,7 @@ RemoveSamples is a next-generation NZBGet extension that automatically detects a
 
 ## 🚀 Quick Start
 
-- - [Installation Guide](https://github.com/Anunnaki-Astronaut/RemoveSamples-NZBGet/wiki/02-Installation-Guide)
+- [Installation Guide](https://github.com/Anunnaki-Astronaut/RemoveSamples-NZBGet/wiki/02%E2%80%90Installation%E2%80%90Guide)
  – Get up and running in minutes  
 - [[03-Configuration-Reference|Configuration Reference]] – Understand all settings  
 - [[04-Testing-Guide|Testing Guide]] – Verify functionality on your system  
