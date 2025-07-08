@@ -364,9 +364,9 @@ python3 -m json.tool /path/to/scripts/RemoveSamples/manifest.json
 
 Once installation is complete:
 
-1. **→ [Basic Configuration](Basic-Configuration)** - Configure essential settings
-2. **→ [Workflow Integration](Workflow-Integration)** - Add to your download categories  
-3. **→ [First Run](First-Run)** - Test your setup
+1. **[Configuration Reference](03_Configuration_Reference)** - Configure essential settings
+2. **[Workflow Integration](05_Workflow_Integration)** - Add to your download categories  
+3. **[Complete Testing Guide →](04_Testing_Guide)** - Test your setup
 
 ## 📞 Need Help?
 
@@ -374,8 +374,4 @@ If you encounter issues not covered here:
 
 - **🐛 Installation Issues**: [GitHub Issues](https://github.com/Anunnaki-Astronaut/RemoveSamples-NZBGet/issues)
 - **💬 General Questions**: [GitHub Discussions](https://github.com/Anunnaki-Astronaut/RemoveSamples-NZBGet/discussions)
-- **📖 More Docs**: [Configuration Reference](Configuration-Reference)
-
----
-
-**Installation successful?** → **[Basic Configuration](Basic-Configuration)**
+- **📖 More Docs**: [Configuration Reference](03_Configuration_Reference)
