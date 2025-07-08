@@ -464,4 +464,4 @@ anunnaki.astronaut@machinamindmeld.com
 
 **Still have questions?** → **[GitHub Discussions](https://github.com/Anunnaki-Astronaut/RemoveSamples-NZBGet/discussions)**  
 **Found a bug?** → **[GitHub Issues](https://github.com/Anunnaki-Astronaut/RemoveSamples-NZBGet/issues)**  
-**Need configuration help?** → **[Configuration Reference](Configuration-Reference)**
+**Need configuration help?** → **[Configuration Reference](03_Configuration_Reference)**
