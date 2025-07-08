@@ -788,4 +788,4 @@ File remains in download directory.
 ---
 
 **Still having issues?** → **[FAQ](FAQ)** | **[GitHub Issues](https://github.com/Anunnaki-Astronaut/RemoveSamples-NZBGet/issues)**  
-**Need configuration help?** → **[Configuration Reference](Configuration-Reference)**
+**Need configuration help?** → **[Configuration Reference](03_Configuration_Reference)**
