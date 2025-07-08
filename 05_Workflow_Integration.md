@@ -384,6 +384,6 @@ Debug: No
 
 ---
 
-**Configuration questions?** → **[Configuration Reference](Configuration-Reference)**  
-**Having issues?** → **[Troubleshooting Guide](Troubleshooting-Guide)**  
-**More questions?** → **[FAQ](FAQ)**
+**Configuration questions?** → **[Configuration Reference](03_Configuration_Reference)**  
+**Having issues?** → **[Troubleshooting Guide](07_Troubleshooting_Guide)**  
+**More questions?** → **[FAQ](08_FAQ)**
