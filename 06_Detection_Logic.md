@@ -338,5 +338,5 @@ Audio Size Threshold: 1 MB (more aggressive)
 
 ---
 
-**Need configuration help?** → **[Configuration Reference](Configuration-Reference)**  
-**Having detection issues?** → **[Troubleshooting Guide](Troubleshooting-Guide)**
+**Need configuration help?** → **[Configuration Reference](03_Configuration_Reference)**  
+**Having detection issues?** → **[Troubleshooting Guide](07_Troubleshooting_Guide)**
